@@ -64,7 +64,7 @@ app.whenReady().then(()=>{
     A.on('update-available',i=>{if(up.state!=='ready')tell({state:'load',version:i.version})});A.on('error',()=>{if(up.state!=='ready')tell({state:'error'})});
     A.on('update-downloaded',i=>{const nova=up.state!=='ready';tell({state:'ready',version:i.version});if(nova&&Notification.isSupported())new Notification({title:'My Day '+i.version+' je připravená',body:'Nainstaluje se, až aplikaci ukončíš, nebo hned z nastavení.',icon:path.join(__dirname,'ui/icon.png')}).show()});
     check=()=>A.checkForUpdates().catch(()=>{});apply=()=>{quitting=true;A.quitAndInstall(true,true)};
-    setTimeout(check,15000);setInterval(check,4*36e5);
+    setTimeout(check,15000);setInterval(check,24*36e5);
   }
   on('up-check',()=>check());on('up-apply',()=>{if(up.state==='ready')apply()});
   on('notif',(v,l)=>{set.notif=!!v;set.lead=[15,30,60,120].includes(l)?l:60;save();return info()});

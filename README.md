@@ -14,4 +14,4 @@ npm start
 ```
 
 - `panel.html` je stránka s lístečky, `src/` funkce navíc pro aplikaci, `main.js` okno a systém.
-- Vydání: zvyš `version` v `package.json` a nahraj značku `v<verze>`. GitHub sestaví instalátor sám.
+- Vydání: zvyš `version` v `package.json` a nahraj to do `main`. Když taková verze ještě nevyšla, GitHub ji sestaví a vydá sám.

@@ -1,19 +1,29 @@
-# Nová verze: zvyš "version" v package.json a nahraj značku v<verze>, např. v1.6.1
+# Po nahrání do main: když verze z package.json ještě nevyšla, sestaví se a vydá.
 name: Vydání
 on:
   push:
-    tags: ['v*']
+    branches: [main]
 permissions:
   contents: write
+concurrency:
+  group: vydani
 jobs:
   windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - id: verze
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if git ls-remote --exit-code --tags origin "refs/tags/v$V" >/dev/null; then echo "Verze $V už vyšla."; else echo "nova=1" >> "$GITHUB_OUTPUT"; echo "Vydávám $V."; fi
       - uses: actions/setup-node@v4
+        if: steps.verze.outputs.nova
         with:
           node-version: 22
       - run: npm ci
+        if: steps.verze.outputs.nova
       - run: npm run release
+        if: steps.verze.outputs.nova
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
