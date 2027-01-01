@@ -1,7 +1,7 @@
 {
  "name": "muj-den",
  "productName": "My Day",
- "version": "1.6.2",
+ "version": "1.6.3",
  "description": "My Day: lístečky, termíny a schránka na plochu Windows",
  "author": "CasioFx1",
  "main": "main.js",
@@ -21,6 +21,7 @@
   "files": [
    "main.js",
    "preload.js",
+   "panel-win.js",
    "ui/**"
   ],
   "win": {
@@ -55,7 +56,8 @@
   "firebase": "^13.5.1"
  },
  "dependencies": {
-  "electron-updater": "^6.8.11"
+  "electron-updater": "^6.8.11",
+  "koffi": "^3.6.0"
  },
  "repository": {
   "type": "git",

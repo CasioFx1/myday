@@ -31,7 +31,16 @@ function create(){
     webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,backgroundThrottling:false,nodeIntegration:false}});
   win.loadFile(path.join(__dirname,'ui/index.html'));
   win.once('ready-to-show',()=>hidden?win.showInactive():win.show());
-  level();const redock=()=>{if(!win.isDestroyed()&&set.isl&&set.dock)win.setBounds(dockBox())};screen.on('display-metrics-changed',redock);screen.on('display-added',redock);screen.on('display-removed',redock);
+  level();
+  // kliknutí na hlavní panel ho vytáhne nad pilulku, proto se pilulka pravidelně vrací navrch (bez převzetí klávesnice)
+  let full=()=>false,away=false;if(process.platform==='win32')try{full=require('./panel-win.js')()}catch{}
+  const top=()=>{if(win.isDestroyed())return;if(!(set.isl&&set.dock)){away=false;return}
+    let f=false;try{f=full()}catch{}
+    if(f){if(win.isVisible()){away=true;win.hide()}return}
+    if(away){away=false;win.showInactive();level()}
+    if(win.isVisible()&&!win.isMinimized())win.moveTop()};
+  setInterval(top,250);win.on('blur',()=>setTimeout(top,30));win.on('show',()=>{away=false});
+  const redock=()=>{if(!win.isDestroyed()&&set.isl&&set.dock)win.setBounds(dockBox())};screen.on('display-metrics-changed',redock);screen.on('display-added',redock);screen.on('display-removed',redock);
   let t;const keep=()=>{clearTimeout(t);t=setTimeout(()=>{if(!win.isDestroyed()&&!win.isMinimized()){if(set.isl){if(!set.dock)set.pos=win.getBounds()}else set.box=win.getBounds();save()}},500)};
   win.on('move',keep);win.on('resize',keep);if(!set.box)set.box=win.getBounds();
   win.on('close',e=>{if(!quitting){e.preventDefault();win.hide()}});
