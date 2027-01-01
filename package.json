@@ -1,0 +1,65 @@
+{
+ "name": "muj-den",
+ "productName": "My Day",
+ "version": "1.6.0",
+ "description": "My Day: lístečky, termíny a schránka na plochu Windows",
+ "author": "CasioFx1",
+ "main": "main.js",
+ "private": true,
+ "scripts": {
+  "ui": "node build-ui.js",
+  "start": "npm run ui && electron .",
+  "dist": "npm run ui && electron-builder --win nsis --x64 --publish never",
+  "release": "npm run ui && electron-builder --win nsis --x64 --publish always"
+ },
+ "build": {
+  "appId": "cz.mujden.app",
+  "artifactName": "My-Day-setup.exe",
+  "electronLanguages": [
+   "cs",
+   "en-US"
+  ],
+  "files": [
+   "main.js",
+   "preload.js",
+   "ui/**"
+  ],
+  "win": {
+   "icon": "icon.png",
+   "executableName": "MyDay"
+  },
+  "nsis": {
+   "oneClick": false,
+   "perMachine": false,
+   "createDesktopShortcut": true,
+   "include": "installer.nsh",
+   "shortcutName": "My Day",
+   "allowToChangeInstallationDirectory": true,
+   "allowElevation": false,
+   "installerLanguages": [
+    "cs_CZ",
+    "en_US"
+   ]
+  },
+  "publish": {
+   "provider": "github",
+   "owner": "CasioFx1",
+   "repo": "myday",
+   "releaseType": "release"
+  }
+ },
+ "devDependencies": {
+  "@fontsource/rubik": "^6.0.1",
+  "electron": "^45.8.3",
+  "electron-builder": "^26.18.0",
+  "esbuild": "^0.28.2",
+  "firebase": "^13.5.1"
+ },
+ "dependencies": {
+  "electron-updater": "^6.8.11"
+ },
+ "repository": {
+  "type": "git",
+  "url": "https://github.com/CasioFx1/myday.git"
+ }
+}

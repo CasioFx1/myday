@@ -1,0 +1,54 @@
+<style>
+#set{width:min(460px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;border:0;border-radius:32px;padding:20px;background:#10263c;box-shadow:var(--edge);color:var(--ink);scrollbar-width:none}
+#set::backdrop{background:rgb(0 0 0/.45);border-radius:36px}
+#set form{display:grid;gap:8px;margin-top:10px}#set [hidden]{display:none!important}
+#set label{display:flex;align-items:center;gap:10px;min-height:44px}#set input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;accent-color:#ffb3a3}
+#set input[type=range]{min-height:30px;padding:0;border:0;background:none;accent-color:#ffb3a3}
+#set textarea{min-height:110px;font:13px/1.4 Consolas,monospace}#set h3{font-size:16px;margin:14px 0 2px}#set p{font-size:14px;color:var(--soft)}
+#set .r{display:flex;flex-wrap:wrap;gap:6px}#sMsg{color:var(--accent)!important;min-height:21px;margin-top:6px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,46%),1fr));gap:9px}
+#grid button{padding:0;overflow:hidden;border-radius:20px;background:rgb(0 0 0/.3);box-shadow:var(--edge)}#grid img{display:block;width:100%;height:92px;object-fit:cover}#grid small{display:block;font-size:13px;padding:5px 4px 7px;color:var(--soft)}
+.sh{display:flex;justify-content:space-between;align-items:center;padding-left:6px;margin-bottom:6px}.sh h2{font-size:16px}
+#view{width:calc(100vw - 20px);max-width:900px;max-height:calc(100vh - 20px);border:0;border-radius:32px;padding:14px;background:#10263c;box-shadow:var(--edge);color:var(--ink);overflow:auto;scrollbar-width:none}#view::backdrop{background:rgb(0 0 0/.45);border-radius:36px}
+#view img{display:block;max-width:100%;max-height:calc(100vh - 220px);margin:auto;border-radius:18px}#view p{font-size:14px;color:var(--soft);text-align:center;margin:8px 0}#view .b{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#view .b button{border:1px solid var(--line);font-size:15px}#vKeep[aria-pressed=true]{background:rgb(245 176 66/.5)}
+#set .s{border:1.5px solid var(--line)}.new{position:relative}.new::after{content:"";position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:9px;background:#8ff0b0}.warn{position:relative}.warn::after{content:"";position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:9px;background:#ffe58a;border:1px solid #211a19}
+/* okno: průhledné a zakulacené, posouvá se obsah uvnitř */
+html{background:transparent;overflow:hidden;height:100%}
+body{background:transparent;height:100vh;min-height:0;overflow-y:auto;scrollbar-width:none;border-radius:36px}
+h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sky{border-radius:36px;opacity:var(--sky,.88);box-shadow:inset 0 0 0 1px rgb(255 255 255/.25)}
+#rs{position:fixed;right:5px;bottom:5px;z-index:8;width:26px;min-width:0;height:26px;min-height:0;padding:0;cursor:nwse-resize;touch-action:none;border-radius:0 0 30px 0}
+#rs::after{content:"";position:absolute;right:5px;bottom:5px;width:11px;height:11px;border:solid rgb(255 255 255/.6);border-width:0 2px 2px 0;border-radius:0 0 11px 0}
+#isl{display:none}
+/* okno se posouvá vlastním tažením za jakékoli volné místo */
+body .bar{app-region:no-drag;-webkit-app-region:no-drag;touch-action:none}body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-webkit-user-select:text}
+body.mv,body.mv *{cursor:move!important}
+body.isl{overflow:hidden;border-radius:29px}body.isl>:not(#sky,#isl){display:none!important}body.isl #sky{border-radius:29px}
+body.isl #isl{display:flex;position:fixed;inset:0;align-items:center;touch-action:none;padding-left:16px;gap:10px;background:rgb(6 16 30/.45);border-radius:29px}
+#isl svg{flex:none;width:26px;height:26px}#isl button{flex:1;height:46px;margin-right:6px;padding:0 12px;border-radius:23px;text-align:left;line-height:1.25}#isl button:hover{background:rgb(255 255 255/.12)}
+body.isl #isl.foc{background:rgb(150 95 20/.6)}#isl.foc b{font-variant-numeric:tabular-nums}
+@media(max-height:50px){body.isl #isl{padding-left:12px;gap:4px}#isl button{height:36px;line-height:1.15;border-radius:18px}#isl b{font-size:13px!important}#isl small{font-size:12px!important}#isl svg{width:22px!important;height:22px!important}}
+#isl b,#isl small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#isl b{font-size:15px}#isl small{font-size:13px;color:var(--soft)}
+</style>
+<button id="rs" aria-label="Změnit velikost okna (šipkami)" title="Změnit velikost"></button>
+<div id="isl"><svg viewBox="0 0 24 24"><g data-moon transform="translate(12 12) scale(.25)"></g></svg><button title="Rozbalit"><b></b><small></small></button></div>
+<dialog id="set"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><h2>Nastavení</h2><button id="setX" class="x" aria-label="Zavřít">×</button></div>
+<label><input type="checkbox" id="sAuto">Spouštět při zapnutí počítače</label>
+<label><input type="checkbox" id="sTop">Držet nad ostatními okny</label>
+<label><input type="checkbox" id="sDock">Pilulka na hlavním panelu Windows</label>
+<label><input type="checkbox" id="sNot">Upozorňovat na termíny</label>
+<div id="sNotBox"><p>Den předem v 18:00. Termín s hodinou ještě těsně předtím, celodenní ráno v 8:00.</p><div class="r" style="margin:8px 0;flex-wrap:nowrap"><select id="sLead" aria-label="Jak dlouho před začátkem"><option value="15">15 minut před</option><option value="30">30 minut před</option><option value="60">Hodinu před</option><option value="120">2 hodiny před</option></select><button id="sTest" class="s" style="flex:none">Vyzkoušet</button></div></div>
+<h3>Screenshoty</h3>
+<label><input type="checkbox" id="sGrab">Ukládat výstřižky automaticky</label>
+<p>Zachytí každý screenshot, který ve Windows uděláš, třeba přes Win+Shift+S.</p>
+<label>Mazat po <select id="sDays" style="flex:1"><option value="1">1 dni</option><option value="3">3 dnech</option><option value="7">týdnu</option><option value="30">30 dnech</option></select></label>
+<label for="sSky">Průhlednost</label><input type="range" id="sSky" min="0" max="45" step="1">
+<h3>Synchronizace</h3><p id="sState"></p>
+<form id="sCfg"><textarea id="cfg" aria-label="Nastavení Firebase" placeholder="Sem vlož celý blok firebaseConfig = { … }" spellcheck="false"></textarea><button class="main">Připojit databázi</button></form>
+<form id="sLog" hidden><input id="mail" type="email" aria-label="E-mail" placeholder="E-mail" autocomplete="username"><input id="pw" type="password" aria-label="Heslo" placeholder="Heslo" autocomplete="current-password"><button class="main">Přihlásit</button><div class="r"><button type="button" id="reg" class="s">Vytvořit účet</button><button type="button" id="reset" class="quiet">Zapomenuté heslo</button><button type="button" id="forget" class="quiet">Jiná databáze</button></div></form>
+<div id="sIn" hidden><button id="out" class="s" style="margin-top:8px">Odhlásit</button></div>
+<p id="sMsg" role="status"></p>
+<h3>Aktualizace</h3><p id="upMsg" role="status"></p><button id="upBtn" class="s" style="margin-top:6px">Zkontrolovat aktualizace</button>
+<div class="r" style="justify-content:space-between;align-items:center;margin-top:10px"><p id="ver"></p><button id="quit" class="quiet">Ukončit aplikaci</button></div></dialog>
+<div class="pane" id="shots"><div class="sh"><h2>Screenshoty</h2><div style="display:flex;gap:6px"><button id="eqOpen" class="copy" title="Otevře stránku, která z obrázku udělá rovnice do Wordu">Rovnice</button><button id="shotAdd" class="copy">Vložit</button></div></div><p class="empty" id="shotEmpty">Udělej výstřižek (Win+Shift+S) a tady stiskni Ctrl+V.</p><div id="grid"></div></div>
+<dialog id="view"><img id="vImg" alt="Screenshot"><p id="vInfo" role="status"></p><div class="b"><button id="vCopy">Kopírovat</button><button id="vOpen">Zvětšit</button><button id="vEq">Rovnice do Wordu</button><button id="vSave">Uložit…</button><button id="vKeep" aria-pressed="false">Nechat napořád</button><button id="vDel">Smazat</button><button id="vX">Zavřít</button></div></dialog>
