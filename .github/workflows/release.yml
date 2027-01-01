@@ -16,14 +16,22 @@ jobs:
         shell: bash
         run: |
           V=$(node -p "require('./package.json').version")
-          if git ls-remote --exit-code --tags origin "refs/tags/v$V" >/dev/null; then echo "Verze $V už vyšla."; else echo "nova=1" >> "$GITHUB_OUTPUT"; echo "Vydávám $V."; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$V" >/dev/null; then echo "Verze $V už vyšla."; else echo "nova=1" >> "$GITHUB_OUTPUT"; echo "verze=$V" >> "$GITHUB_OUTPUT"; echo "Vydávám $V."; fi
       - uses: actions/setup-node@v4
         if: steps.verze.outputs.nova
         with:
           node-version: 22
       - run: npm ci
         if: steps.verze.outputs.nova
-      - run: npm run release
+      - run: npm run dist
         if: steps.verze.outputs.nova
+      # koncept se zveřejní, až když jsou v něm všechny soubory; aplikace tak nikdy neuvidí půlku vydání
+      - if: steps.verze.outputs.nova
+        shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          V: v${{ steps.verze.outputs.verze }}
+        run: |
+          ls dist/My-Day-setup.exe dist/My-Day-setup.exe.blockmap dist/latest.yml
+          gh release create "$V" --draft --target "$GITHUB_SHA" --title "My Day ${V#v}" --notes "$(git log -1 --format=%s)" dist/My-Day-setup.exe dist/My-Day-setup.exe.blockmap dist/latest.yml
+          gh release edit "$V" --draft=false --latest
